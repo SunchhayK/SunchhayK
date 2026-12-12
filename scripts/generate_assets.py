@@ -4,10 +4,13 @@
   - assets/card-*-{dark,light}.svg     : Clickable 2x2 project showcase cards (334x156)
 """
 
+import json
 from html import escape
 from pathlib import Path
 
-ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+SCRIPTS_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = SCRIPTS_DIR.parent / "assets"
+ICONS_PATH = SCRIPTS_DIR / "stack_icons.json"
 
 THEMES = {
     "dark": {
@@ -36,6 +39,9 @@ THEMES = {
         "green_bg": "#12261e",
         "green_border": "#238636",
         "green_text": "#3fb950",
+        "cyan_bg": "#102830",
+        "cyan_border": "#1b7c83",
+        "cyan_text": "#39c5cf",
         "term_bg": "#090d13",
     },
     "light": {
@@ -64,6 +70,9 @@ THEMES = {
         "green_bg": "#dafbe1",
         "green_border": "#4ac26b",
         "green_text": "#1a7f37",
+        "cyan_bg": "#dff7fa",
+        "cyan_border": "#56c2cf",
+        "cyan_text": "#0e7490",
         "term_bg": "#f6f8fa",
     },
 }
@@ -136,7 +145,7 @@ CARDS = [
     {
         "slug": "mekongpulse",
         "title": "MekongPulse",
-        "badge": "Most Impactful Solution · $2K",
+        "badge": "Most Impactful Solution Award",
         "badge_tone": "amber",
         "desc1": "Real-time flood risk engine scoring 1,661",
         "desc2": "communes every 15m + Gemini TTS alerts.",
@@ -233,14 +242,129 @@ def render_card(card: dict, theme_name: str) -> str:
 '''
 
 
+STACK_GROUPS = [
+    {
+        "title": "AI, Vision & Agents",
+        "tone": "blue",
+        "primary": ["PyTorch", "PaddleOCR", "ONNX", "Google ADK"],
+        "secondary": ["Qdrant", "Gemini", "MCP", "LangChain"],
+    },
+    {
+        "title": "Backend & Data Pipelines",
+        "tone": "green",
+        "primary": ["Python", "FastAPI", "NestJS", "PostgreSQL"],
+        "secondary": ["PySpark", "MongoDB", "Supabase", "Grafana"],
+    },
+    {
+        "title": "Frontend & Mobile",
+        "tone": "purple",
+        "primary": ["TypeScript", "Next.js", "React", "Flutter"],
+        "secondary": ["React Native", "Astro", "Dart", "C++"],
+    },
+    {
+        "title": "Cloud, DevOps & QA",
+        "tone": "cyan",
+        "primary": ["Docker", "AWS", "GCP", "GitHub Actions"],
+        "secondary": ["Nginx", "Caddy", "Cloudflare", "Cypress"],
+    },
+]
+
+
+def render_stack(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    icons = json.loads(ICONS_PATH.read_text(encoding="utf-8")) if ICONS_PATH.exists() else {}
+    W, H = 680, 326
+    box_w = 314
+    box_h = 128
+    gap_x = 12
+    gap_y = 12
+    origin_x = 20
+    origin_y = 40
+
+    panels = []
+    for idx, grp in enumerate(STACK_GROUPS):
+        col = idx % 2
+        row = idx // 2
+        bx = origin_x + col * (box_w + gap_x)
+        by = origin_y + row * (box_h + gap_y)
+        tone = grp["tone"]
+        accent = t[f"{tone}_text"]
+        p_bg = t[f"{tone}_bg"]
+        p_border = t[f"{tone}_border"]
+
+        chips = []
+        cx = bx + 12
+        cy = by + 35
+        max_x = bx + box_w - 12
+        all_items = [(name, True) for name in grp["primary"]] + [
+            (name, False) for name in grp["secondary"]
+        ]
+        for name, is_primary in all_items:
+            ic = icons.get(name)
+            cw = len(name) * 5.9 + (28 if ic else 14)
+            if cx + cw > max_x:
+                cx = bx + 12
+                cy += 28
+            if cy + 22 > by + box_h - 4:
+                break
+            fill = p_bg if is_primary else t["chip_bg"]
+            stroke = f' stroke="{p_border}" stroke-width="0.8"' if is_primary else ""
+            tx_color = accent if is_primary else t["chip_text"]
+            chips.append(
+                f'<rect x="{cx:.0f}" y="{cy}" width="{cw:.0f}" height="22" rx="6" fill="{fill}"{stroke}/>'
+            )
+            if ic:
+                ic_color = ic["color"]
+                if theme_name == "dark" and ic_color.lower() in ("#1c3c3c", "#000000"):
+                    ic_color = "#e6edf3"
+                elif theme_name == "light" and ic_color.lower() in ("#e6edf3", "#ffffff"):
+                    ic_color = "#1f2328"
+                elif theme_name == "light" and ic_color.lower() == "#61dafb":
+                    ic_color = "#087ea4"
+                chips.append(
+                    f'<svg x="{cx + 6:.0f}" y="{cy + 5}" width="12" height="12" viewBox="0 0 24 24">'
+                    f'<path d="{ic["d"]}" fill="{ic_color}"/></svg>'
+                )
+                tx = cx + 22
+            else:
+                tx = cx + 7
+            chips.append(
+                f'<text x="{tx:.0f}" y="{cy + 14.5}" class="chip" style="fill:{tx_color}">{escape(name)}</text>'
+            )
+            cx += cw + 5
+
+        panels.append(
+            f'<rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" rx="8" '
+            f'fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<circle cx="{bx + 18}" cy="{by + 19}" r="3.5" fill="{accent}"/>'
+            f'<text x="{bx + 28}" y="{by + 23}" class="grp">{escape(grp["title"])}</text>'
+            + "".join(chips)
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Technical Stack Matrix">
+  <style>
+    .hdr {{ font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t["text"]}; }}
+    .sub {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t["muted"]}; }}
+    .grp {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t["text"]}; }}
+    .chip {{ font: 500 9.8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {t["chip_text"]}; }}
+  </style>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="20" y="25" class="hdr">Technical Stack</text>
+  <text x="{W - 20}" y="25" text-anchor="end" class="sub">highlighted = daily drivers</text>
+  {"".join(panels)}
+</svg>
+'''
+
+
 def main():
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (ASSETS_DIR / f"hero-{theme}.svg").write_text(render_hero(theme), encoding="utf-8")
+        (ASSETS_DIR / f"stack-{theme}.svg").write_text(render_stack(theme), encoding="utf-8")
         for card in CARDS:
             out = ASSETS_DIR / f"card-{card['slug']}-{theme}.svg"
             out.write_text(render_card(card, theme), encoding="utf-8")
-    print(f"Generated {2 + len(CARDS) * 2} SVGs in {ASSETS_DIR}")
+    print(f"Generated {4 + len(CARDS) * 2} SVGs in {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

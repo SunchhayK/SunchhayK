@@ -9,7 +9,7 @@
 </a>
 
 <p>
-  <a href="https://github.com/SunchhayK/mekongpulse"><img src="https://img.shields.io/badge/AI_Builder_Cup_2026-Most_Impactful_Solution_($2K)-F59E0B?style=flat-square&labelColor=1F2937" alt="Most Impactful Solution ($2K)" /></a>
+  <a href="https://github.com/SunchhayK/mekongpulse"><img src="https://img.shields.io/badge/AI_Builder_Cup_2026-Most_Impactful_Solution-F59E0B?style=flat-square&labelColor=1F2937" alt="Most Impactful Solution Award" /></a>
   <img src="https://img.shields.io/badge/Canada-SEED--2_Scholar-2563EB?style=flat-square&labelColor=1F2937" alt="SEED-2 Scholar" />
   <img src="https://img.shields.io/badge/Published-ACET_2026-8B5CF6?style=flat-square&labelColor=1F2937" alt="ACET 2026" />
 </p>
@@ -93,21 +93,11 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cpy%2Cdart%2Ccpp%2Cnextjs%2Cfastapi%2Cnestjs%2Cflutter%2Cpostgres%2Cdocker%2Cpytorch%2Caws%2Cgit&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts%2Cpy%2Cdart%2Ccpp%2Cnextjs%2Cfastapi%2Cnestjs%2Cflutter%2Cpostgres%2Cdocker%2Cpytorch%2Caws%2Cgit&theme=light" />
-    <img src="https://skillicons.dev/icons?i=ts,py,dart,cpp,nextjs,fastapi,nestjs,flutter,postgres,docker,pytorch,aws,git&theme=dark" alt="Tech Stack" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img alt="Technical Stack" src="./assets/stack-dark.svg" width="680" />
   </picture>
 </p>
-
-<details>
-<summary>Full AI, Data &amp; Infra stack</summary>
-<br />
-
-- **AI &amp; Vision**: PyTorch, TensorFlow, PaddleOCR, ONNX Runtime, Qdrant, Google ADK, LangChain, Gemini API, MCP
-- **Backend &amp; Data**: FastAPI, NestJS, PySpark, PostgreSQL, MongoDB, Supabase, Docker, AWS, GCP, Grafana
-- **Frontend &amp; Mobile**: TypeScript, Next.js, React, React Native, Astro, Flutter
-
-</details>
 
 ---
 
