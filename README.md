@@ -1,13 +1,17 @@
 <div align="center">
 
-<h1>KHOUN Sovansunchhay</h1>
-
-<p><strong>Full-Stack AI Engineer</strong> · Phnom Penh, Cambodia · MSc in AI &amp; Data Science (CADT)</p>
-
-<p>I build AI-powered software that works outside the demo: retrieval engines, Khmer NLP/OCR pipelines, multi-agent systems, and full-stack web &amp; mobile products.</p>
+<a href="https://labyrinth.buzz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="KHOUN Sovansunchhay — AI & Data Engineer" src="./assets/hero-dark.svg" width="680" />
+  </picture>
+</a>
 
 <p>
-  <a href="mailto:ssunchhay.khoun@gmail.com"><img src="https://img.shields.io/badge/Open_to_Opportunities-Freelance_%26_Remote-10B981?style=flat-square&labelColor=1F2937" alt="Open to Opportunities" /></a>
+  <a href="https://github.com/SunchhayK/mekongpulse"><img src="https://img.shields.io/badge/AI_Builder_Cup_2026-Most_Impactful_Solution_($2K)-F59E0B?style=flat-square&labelColor=1F2937" alt="Most Impactful Solution ($2K)" /></a>
+  <img src="https://img.shields.io/badge/Canada-SEED--2_Scholar-2563EB?style=flat-square&labelColor=1F2937" alt="SEED-2 Scholar" />
+  <img src="https://img.shields.io/badge/Published-ACET_2026-8B5CF6?style=flat-square&labelColor=1F2937" alt="ACET 2026" />
 </p>
 
 <p>
@@ -22,25 +26,66 @@
 
 ---
 
-### Focus
+### Featured Builds <sub>(click any card)</sub>
 
-- **Production AI Systems**: End-to-end RAG engines, agentic workflows, custom MCP servers, and tool-use harnesses designed for reliability and low latency.
-- **Khmer NLP & Computer Vision**: Synthetic data generation, Khmer text segmentation, edge INT8 ONNX NER models, and fine-tuning TrOCR/YOLOv8 for document extraction.
-- **Full-Stack Engineering**: Shipping web, mobile, and backend services with TypeScript, Python, FastAPI, NestJS, Next.js, Flutter, and PostgreSQL.
-- **Research & Teaching**: Graduate researcher and instructor at the Cambodia Academy of Digital Technology (CADT).
+<p align="center">
+  <a href="https://github.com/SunchhayK/mekongpulse">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-mekongpulse-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-mekongpulse-light.svg" />
+      <img alt="MekongPulse" src="./assets/card-mekongpulse-dark.svg" width="334" />
+    </picture>
+  </a>
+  <a href="https://labyrinth.buzz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-khmer-ocr-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-khmer-ocr-light.svg" />
+      <img alt="Khmer OCR Synth Engine" src="./assets/card-khmer-ocr-dark.svg" width="334" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://labyrinth.buzz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-khmer-rag-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-khmer-rag-light.svg" />
+      <img alt="Khmer RAG Engine" src="./assets/card-khmer-rag-dark.svg" width="334" />
+    </picture>
+  </a>
+  <a href="https://labyrinth.buzz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-data-masking-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-data-masking-light.svg" />
+      <img alt="Chrome Local Data Masking" src="./assets/card-data-masking-dark.svg" width="334" />
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary><strong>Research, Awards &amp; More</strong> — ACET 2026 · Concordia · CADT · MPTC · DGIST · Hooter</summary>
+<br />
+
+- **Publication**: *Benchmarking OCR Architectures on Khmer Script: Data Requirements and Glyph Confusion Analysis* — **ACET 2026**.
+- **Research &amp; Teaching**: Research Intern @ **Concordia University** (Montreal, SEED-2 Scholar) · Researcher-Lecturer Assistant @ **CADT** (>95% class pass rate) · ex-Research Intern @ **DGIST** (South Korea).
+- **Engineering Impact**: Cut manual document workflows by **50%+** (MPTC) and boosted e-commerce load speeds by **70%+** (Tenbox).
+- **Also Public**: [**Hooter**](https://github.com/SunchhayK/Hooter) (Telegram + Google Calendar/Tasks assistant) · [**MekongRiverCommissionAnalysis**](https://github.com/SunchhayK/MekongRiverCommissionAnalysis) · [**AI-Systems-Fundamentals**](https://github.com/SunchhayK/AI-Systems-Fundamentals).
+
+</details>
 
 ---
 
-### Selected Work
+### Interactive Poll — What should I open-source next?
 
-| Project | What it does | Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **MekongPulse** | Autonomous flood early-warning and stage-aware agronomic advisory across 1,661 Cambodian communes, fusing MRC & Google Flood Hub feeds with bilingual Khmer/English Telegram voice bulletins. | `Python` `FastAPI` `Google ADK` `Next.js` `PostgreSQL` `Docker` | [Repo](https://github.com/SunchhayK/mekongpulse) |
-| **Khmer RAG Knowledge Engine** | Hybrid retrieval engine built for continuous, non-whitespace Khmer script using `khmercut` segmentation, punctuation-aware chunking, BGE-M3 dense/sparse vectors, Qdrant RRF, and FlashRank reranking. | `Python` `FastAPI` `Qdrant` `BGE-M3` `Next.js` `PostgreSQL` | [Case Study](https://labyrinth.buzz) |
-| **Chrome Local Data Masking** | Offline Manifest V3 extension intercepting PII and Romanized Cambodian names in LLM prompts using a 28.7 MB INT8 ONNX model via WebAssembly SIMD (<12 ms latency, zero egress). | `TypeScript` `ONNX` `WASM` `PyTorch` `Transformers` | [Case Study](https://labyrinth.buzz) |
-| **Hooter** | Telegram assistant for schedule and task management integrated directly with Google Calendar and Google Tasks. | `Python` `Telegram API` `Google APIs` | [Repo](https://github.com/SunchhayK/Hooter) |
+<p align="center">
+  <sub>Click a button to cast a live vote via GitHub Issues (auto-tallied &amp; closed by Actions)</sub>
+</p>
 
-More case studies and experiments live at **[labyrinth.buzz](https://labyrinth.buzz)**.
+<p align="center">
+  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Akhmer-ocr&body=Just+click+Submit+new+issue+to+count+your+vote+for+Khmer+OCR+Synthetic+Engine!"><img src="https://img.shields.io/badge/Khmer_OCR_Synth-0_votes-2563EB?style=for-the-badge&labelColor=1F2937" alt="Vote Khmer OCR Synth" /></a>
+  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Akhmer-rag&body=Just+click+Submit+new+issue+to+count+your+vote+for+Khmer+RAG+Knowledge+Engine!"><img src="https://img.shields.io/badge/Khmer_RAG_Engine-0_votes-8B5CF6?style=for-the-badge&labelColor=1F2937" alt="Vote Khmer RAG Engine" /></a>
+  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Adata-masking&body=Just+click+Submit+new+issue+to+count+your+vote+for+Chrome+Local+Data+Masking!"><img src="https://img.shields.io/badge/Local_Data_Masking-0_votes-10B981?style=for-the-badge&labelColor=1F2937" alt="Vote Local Data Masking" /></a>
+</p>
 
 ---
 
@@ -54,9 +99,15 @@ More case studies and experiments live at **[labyrinth.buzz](https://labyrinth.b
   </picture>
 </p>
 
-- **AI & Agents**: PyTorch, Transformers, ONNX Runtime, Qdrant, Google ADK, Gemini API, MCP, n8n
-- **Backend & Infra**: FastAPI, NestJS, PostgreSQL, Docker, AWS
-- **Frontend & Mobile**: TypeScript, Next.js, React, Astro, Flutter
+<details>
+<summary>Full AI, Data &amp; Infra stack</summary>
+<br />
+
+- **AI &amp; Vision**: PyTorch, TensorFlow, PaddleOCR, ONNX Runtime, Qdrant, Google ADK, LangChain, Gemini API, MCP
+- **Backend &amp; Data**: FastAPI, NestJS, PySpark, PostgreSQL, MongoDB, Supabase, Docker, AWS, GCP, Grafana
+- **Frontend &amp; Mobile**: TypeScript, Next.js, React, React Native, Astro, Flutter
+
+</details>
 
 ---
 
@@ -84,9 +135,9 @@ More case studies and experiments live at **[labyrinth.buzz](https://labyrinth.b
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SunchhayK&theme=github_dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SunchhayK&theme=default" />
-    <img alt="GitHub Profile Details" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SunchhayK&theme=github_dark" width="680" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-night-green.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-green.svg" />
+    <img alt="3D GitHub Contribution Graph" src="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-night-green.svg" width="680" />
   </picture>
 </p>
 
@@ -114,5 +165,5 @@ More case studies and experiments live at **[labyrinth.buzz](https://labyrinth.b
 ---
 
 <p align="center">
-  <sub>Available for full-stack AI engineering, consulting, and remote roles · <a href="mailto:ssunchhay.khoun@gmail.com">ssunchhay.khoun@gmail.com</a> · <a href="https://labyrinth.buzz">labyrinth.buzz</a></sub>
+  <sub>Walk the 3D labyrinth at <a href="https://labyrinth.buzz">labyrinth.buzz</a> · <a href="mailto:ssunchhay.khoun@gmail.com">ssunchhay.khoun@gmail.com</a></sub>
 </p>

@@ -518,8 +518,10 @@ def render_svg(data: dict, theme_name: str) -> str:
             fill = t["accent"] if i >= n - 14 else t["accent_soft"]
         bx = plot_x + i * slot
         by = plot_y + plot_h - bh
+        delay = round(0.08 + i * 0.012, 3)
         bars.append(
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" '
+            f'<rect class="bar" style="animation-delay:{delay}s;transform-origin:{bx:.1f}px {plot_y + plot_h:.1f}px" '
+            f'x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" '
             f'rx="1.2" fill="{fill}"/>'
         )
 
@@ -547,12 +549,14 @@ def render_svg(data: dict, theme_name: str) -> str:
         ry = mod_y + 38 + idx * 25
         color = t["colors"].get(m["name"], t["accent"])
         fill_w = max(4.0, (m["pct"] / 100.0) * bar_track_w)
+        delay = round(0.2 + idx * 0.12, 2)
         model_rows.append(
             f'<text x="{mod_x + 14}" y="{ry}" class="modname">{escape(m["name"])}</text>'
             f'<text x="{mod_x + mod_w - 14}" y="{ry}" text-anchor="end" class="modval">'
             f'{fmt_tokens(m["tokens"])} · {m["pct"]:.1f}%</text>'
             f'<rect x="{mod_x + 14}" y="{ry + 5}" width="{bar_track_w}" height="6" rx="3" fill="{t["track"]}"/>'
-            f'<rect x="{mod_x + 14}" y="{ry + 5}" width="{fill_w:.1f}" height="6" rx="3" fill="{color}"/>'
+            f'<rect class="mbar" style="animation-delay:{delay}s;transform-origin:{mod_x + 14}px {ry + 8}px" '
+            f'x="{mod_x + 14}" y="{ry + 5}" width="{fill_w:.1f}" height="6" rx="3" fill="{color}"/>'
         )
 
     right_panel = (
@@ -576,8 +580,15 @@ def render_svg(data: dict, theme_name: str) -> str:
     .modname {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t["text"]}; }}
     .modval {{ font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: {t["muted"]}; }}
     .foot {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t["muted"]}; }}
+    .pulse {{ transform-origin: 26px 28px; animation: pulse 2.4s ease-out infinite; }}
+    .bar {{ transform: scaleY(0); animation: growY 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
+    .mbar {{ transform: scaleX(0); animation: growX 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
+    @keyframes pulse {{ 0% {{ transform: scale(1); opacity: 0.75; }} 100% {{ transform: scale(2.5); opacity: 0; }} }}
+    @keyframes growY {{ to {{ transform: scaleY(1); }} }}
+    @keyframes growX {{ to {{ transform: scaleX(1); }} }}
   </style>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <circle class="pulse" cx="26" cy="28" r="4" fill="{t["accent"]}"/>
   <circle cx="26" cy="28" r="4" fill="{t["accent"]}"/>
   <text x="38" y="33" class="title">AI Agent Engineering Telemetry</text>
   <text x="{W - 20}" y="32" text-anchor="end" class="sub">Multi-Agent Native Logs</text>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="194" viewBox="0 0 680 194" role="img" aria-label="KHOUN Sovansunchhay — AI and Data Engineer">
+  <defs>
+    <linearGradient id="threadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0969da"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .name { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; letter-spacing: -0.4px; }
+    .role { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+    .status { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1a7f37; }
+    .mono { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1f2328; }
+    .prompt { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0969da; }
+    .cursor { fill: #d97706; animation: blink 1.1s steps(2, start) infinite; }
+    .pulse-ring { transform-origin: 36px 32px; animation: pulse 2.2s ease-out infinite; }
+    .thread-path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawThread 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .node-dot { opacity: 0; animation: fadeNode 0.6s ease-out 2.4s forwards; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes drawThread { to { stroke-dashoffset: 0; } }
+    @keyframes fadeNode { to { opacity: 1; } }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0.5" y="0.5" width="679" height="193" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+
+  <!-- Right-side Labyrinth Geometric Motif -->
+  <g fill="none" stroke="#dce3ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M510 24 H652 V166 H510 V52 H624 V138 H538 V80 H596 V110 H566"/>
+    <path d="M510 110 H526 M596 52 V36 M624 110 H640 M566 138 V154"/>
+  </g>
+  <!-- Animated Ariadne's Thread tracing through the labyrinth -->
+  <path class="thread-path" fill="none" stroke="url(#threadGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M510 38 H638 V152 H524 V66 H610 V124 H552 V95 H581"/>
+  <circle class="node-dot" cx="581" cy="95" r="4" fill="#d97706"/>
+
+  <!-- Live Status Pill -->
+  <rect x="24" y="20" width="166" height="24" rx="12" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
+  <circle class="pulse-ring" cx="36" cy="32" r="4" fill="#1a7f37"/>
+  <circle cx="36" cy="32" r="3.5" fill="#1a7f37"/>
+  <text x="48" y="36" class="status">Open to Opportunities</text>
+
+  <!-- Identity -->
+  <text x="24" y="82" class="name">KHOUN Sovansunchhay</text>
+  <text x="24" y="105" class="role">AI &amp; Data Engineer  ·  Concordia University (Montreal)  ·  CADT</text>
+
+  <!-- Terminal Bar -->
+  <rect x="24" y="128" width="462" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="38" y="152" class="prompt">❯</text>
+  <text x="54" y="152" class="mono">focus: Document Intelligence · OCR/VLM · Multi-Agent AI</text>
+  <rect class="cursor" x="444" y="141" width="7" height="14" rx="1"/>
+</svg>
