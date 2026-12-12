@@ -75,20 +75,6 @@
 
 ---
 
-### Interactive Poll — What should I open-source next?
-
-<p align="center">
-  <sub>Click a button to cast a live vote via GitHub Issues (auto-tallied &amp; closed by Actions)</sub>
-</p>
-
-<p align="center">
-  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Akhmer-ocr&body=Just+click+Submit+new+issue+to+count+your+vote+for+Khmer+OCR+Synthetic+Engine!"><img src="https://img.shields.io/badge/Khmer_OCR_Synth-0_votes-2563EB?style=for-the-badge&labelColor=1F2937" alt="Vote Khmer OCR Synth" /></a>
-  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Akhmer-rag&body=Just+click+Submit+new+issue+to+count+your+vote+for+Khmer+RAG+Knowledge+Engine!"><img src="https://img.shields.io/badge/Khmer_RAG_Engine-0_votes-8B5CF6?style=for-the-badge&labelColor=1F2937" alt="Vote Khmer RAG Engine" /></a>
-  <a href="https://github.com/SunchhayK/SunchhayK/issues/new?title=vote%3Adata-masking&body=Just+click+Submit+new+issue+to+count+your+vote+for+Chrome+Local+Data+Masking!"><img src="https://img.shields.io/badge/Local_Data_Masking-0_votes-10B981?style=for-the-badge&labelColor=1F2937" alt="Vote Local Data Masking" /></a>
-</p>
-
----
-
 ### Stack
 
 <p align="center">
