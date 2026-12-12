@@ -111,14 +111,6 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-night-green.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-green.svg" />
-    <img alt="3D GitHub Contribution Graph" src="https://raw.githubusercontent.com/SunchhayK/SunchhayK/contrib-3d/profile-night-green.svg" width="680" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=SunchhayK&theme=github_dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=SunchhayK&theme=default" />
     <img alt="Top Languages by Commit" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=SunchhayK&theme=github_dark" width="336" />
