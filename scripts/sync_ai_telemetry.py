@@ -14,6 +14,8 @@ Sources:
                     (backfill only for dates prior to native OpenCode logs)
 """
 
+from __future__ import annotations
+
 import argparse
 import datetime as dt
 import json
@@ -75,6 +77,23 @@ def fmt_count(n: int) -> str:
     return f"{n:,}"
 
 
+def connect_ro(path: Path) -> sqlite3.Connection:
+    """Open a SQLite DB read-only.
+
+    A WAL-mode DB whose owning app has exited cleanly has no -wal/-shm files,
+    and mode=ro cannot create them, so the open fails. With no -wal file every
+    committed row is in the main file, so immutable=1 reads it exactly.
+    """
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        conn.execute("SELECT 1 FROM sqlite_master LIMIT 1")
+        return conn
+    except sqlite3.OperationalError:
+        if Path(f"{path}-wal").exists():
+            raise
+        return sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+
+
 def ms_to_local_date(ms: int) -> str | None:
     if not ms or ms <= 0:
         return None
@@ -108,7 +127,7 @@ def collect_opencode():
     if not OPENCODE_DB.exists():
         return stats
     try:
-        conn = sqlite3.connect(f"file:{OPENCODE_DB}?mode=ro", uri=True)
+        conn = connect_ro(OPENCODE_DB)
         rows = conn.execute(
             """
             SELECT model, time_created, time_updated,
@@ -261,7 +280,7 @@ def collect_antigravity():
     if not ANTIGRAVITY_DB.exists():
         return stats
     try:
-        conn = sqlite3.connect(f"file:{ANTIGRAVITY_DB}?mode=ro", uri=True)
+        conn = connect_ro(ANTIGRAVITY_DB)
         rows = conn.execute(
             "SELECT step_count, last_modified_time FROM conversation_summaries"
         ).fetchall()
